@@ -2384,7 +2384,7 @@ exportObj.cardLoaders.English = function() {
     },
     '"Disruptor"': {
       display_name: `“Disruptor”`,
-      text: `During the System Phase, you may spend 3 %CHARGE%. While all your %CHARGE% are inactive, ships at range 0-1 of you cannot be coordinated or gain jam tokens, and ships may not acquire new locks on them.`
+      text: `During the System Phase, you may spend 3 %CHARGE%. While all your %CHARGE% are inactive, ships at range 0-1 of you cannot be coordinated or gain jam tokens, and ships cannot acquire locks on them.`
     },
     "Iota Squadron Pilot": {
       display_name: `Iota Squadron Pilot`,
@@ -5137,7 +5137,7 @@ exportObj.cardLoaders.English = function() {
     },
     "Power Diverted": {
       display_name: `Power Diverted`,
-      text: `<strong>Turrets:</strong> %LINEBREAK% While you have exactly 1 disarm token, you can still perform primary attacks at range 1. %LINEBREAK% After you gain a disarm token, you may flip this card. %LINEBREAK% <strong>Ordinance:</strong> %LINEBREAK% While you have exactly 1 disarm token, you can still perform %MISSILE% and %TORPEDO% attacks against enemies you have locked. If you do, you can only modify your dice by spending your lock. %LINEBREAK% After you gain a disarm token, you may flip this card.`
+      text: `<strong>Turrets:</strong> %LINEBREAK% While you have exactly 1 disarm token, you can still perform primary attacks at range 1. %LINEBREAK% After you gain a disarm token, you may flip this card. %LINEBREAK% <strong>Ordinance:</strong> %LINEBREAK% While you have exactly 1 disarm token, you can still perform %MISSILE% and %TORPEDO% attacks against enemies you have locked. If you do, during the Modify Dice step, you can only modify your dice by spending your lock. %LINEBREAK% After you gain a disarm token, you may flip this card.`
     },
     "Defense-Assist MGK-300": {
       display_name: `Defense-Assist MGK-300`,
@@ -5145,7 +5145,7 @@ exportObj.cardLoaders.English = function() {
     },
     "Crosshair": {
       display_name: `Crosshair`,
-      text: `While you perform a primary attack against a ship you have locked, you may spend 2 %CHARGE%. While you perform a primary attack, if all your %CHARGE% are inactive, before the Neutralize Results step, you may gain 1 strain token to cancel 1 %EVADE% result.`
+      text: `While you perform a primary attack against a ship you have locked, before rolling dice, you may spend 2 %CHARGE%. %LINEBREAK% While you perform a primary attack, if all your %CHARGE% are inactive, before the Neutralize Results step, you may gain 1 strain token to cancel 1 %EVADE% result.`
     },
     "Echo": {
       display_name: `Echo`,

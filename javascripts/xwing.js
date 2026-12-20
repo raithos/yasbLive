@@ -9739,7 +9739,7 @@ Ship = class Ship {
             }
             break;
           case "FactionOrKeyword":
-            if (this.pilot.faction !== r[2] && !this.checkKeyword(r[1])) {
+            if (!(this.pilot.faction === r[2] || this.checkListForKeyword(r[1]))) {
               return false;
             }
             break;
@@ -9993,6 +9993,27 @@ Ship = class Ship {
           return true;
         }
       }
+    }
+    return false;
+  }
+
+  checkListForKeyword(name) {
+    var j, l, len, len1, ref, ref1, ref2, ref3, ship, words;
+    if (this.builder.ships != null) {
+      ref = this.builder.ships;
+      for (j = 0, len = ref.length; j < len; j++) {
+        ship = ref[j];
+        if (((ref1 = ship.pilot) != null ? ref1.keyword : void 0) != null) {
+          ref3 = (ref2 = ship.pilot.keyword) != null ? ref2 : [];
+          for (l = 0, len1 = ref3.length; l < len1; l++) {
+            words = ref3[l];
+            if (words === name) {
+              return true;
+            }
+          }
+        }
+      }
+      false;
     }
     return false;
   }
