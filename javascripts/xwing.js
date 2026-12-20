@@ -4711,7 +4711,7 @@ exportObj.SquadBuilder = (function() {
         if (this.isBeta) {
           this.printable_container.find('.squad-name').append(` <i class="xwing-miniatures-font xwing-miniatures-font-point"></i>`);
         }
-        versioninfo = "50P-2.1.1";
+        versioninfo = "50P-2.2";
         rules = "XWA";
         // Version number
         this.printable_container.find('.fancy-under-header').append($.trim(`<div class="version">Points Version: ${rules} - ${versioninfo}</div>`));
@@ -7435,7 +7435,7 @@ exportObj.SquadBuilder = (function() {
     }
 
     restriction_text(card) {
-      var array, b, card_restrictions, comma, data, factionitem, ignoreShip, index, j, l, len, len1, len2, len3, m, o, othertext, r, ref, ref1, shipname, standardized, text, uniquetext;
+      var array, b, card_restrictions, comma, commaTemp, data, factionitem, ignoreShip, index, j, l, len, len1, len2, len3, len4, m, o, othertext, pilotName, q, r, ref, ref1, ref2, shipname, standardized, text, uniquetext;
       uniquetext = comma = othertext = text = '';
       ignoreShip = false;
       standardized = card.standardized != null;
@@ -7456,8 +7456,22 @@ exportObj.SquadBuilder = (function() {
               othertext += comma + exportObj.translate('faction', `${r[2]}`);
               uniquetext = exportObj.translate('restrictions', " or Squad Including") + ` ${r[1]}`;
               break;
+            case "IsPilot":
+              text += comma + exportObj.translate('restrictions', "Pilot is");
+              commaTemp = "";
+              ref = r[1];
+              for (l = 0, len1 = ref.length; l < len1; l++) {
+                pilotName = ref[l];
+                text += commaTemp + ` ${pilotName}`;
+                commaTemp = exportObj.translate('restrictions', " or ");
+              }
+              break;
+            case "FactionOrKeyword":
+              othertext += comma + exportObj.translate('faction', `${r[2]}`);
+              uniquetext = exportObj.translate('restrictions', " or Squad Including") + ` ${r[1]}`;
+              break;
             case "Base":
-              for (index = l = 0, len1 = r.length; l < len1; index = ++l) {
+              for (index = m = 0, len2 = r.length; m < len2; index = ++m) {
                 b = r[index];
                 if (b === "Base") {
                   text += comma;
@@ -7526,9 +7540,9 @@ exportObj.SquadBuilder = (function() {
         if (othertext === '') {
           if (card.faction) {
             if (card.faction instanceof Array) {
-              ref = card.faction;
-              for (m = 0, len2 = ref.length; m < len2; m++) {
-                factionitem = ref[m];
+              ref1 = card.faction;
+              for (o = 0, len3 = ref1.length; o < len3; o++) {
+                factionitem = ref1[o];
                 othertext += comma + exportObj.translate('faction', `${factionitem}`);
                 comma = ' or ';
               }
@@ -7540,9 +7554,9 @@ exportObj.SquadBuilder = (function() {
         }
         if (card.ship && ignoreShip === false) {
           if (card.ship instanceof Array) {
-            ref1 = card.ship;
-            for (o = 0, len3 = ref1.length; o < len3; o++) {
-              shipname = ref1[o];
+            ref2 = card.ship;
+            for (q = 0, len4 = ref2.length; q < len4; q++) {
+              shipname = ref2[q];
               othertext += comma + shipname;
               comma = ' or ';
             }
@@ -7690,7 +7704,7 @@ exportObj.SquadBuilder = (function() {
     toXWS() {
       var _, candidate, j, l, last_id, len, len1, len2, len3, m, match, matches, multisection_id_to_pilots, name1, o, obstacles, pilot, q, ref, ref1, ref2, ref3, rules, ship, unmatched, unmatched_pilot, versioninfo, xws;
       // Often you will want JSON.stringify(builder.toXWS())
-      versioninfo = "50P-2.1.1";
+      versioninfo = "50P-2.2";
       rules = "XWA";
       xws = {
         description: this.getNotes(),
@@ -8438,7 +8452,7 @@ Ship = class Ship {
         }
         this.copy_button.show();
         this.setShipType(this.pilot.ship);
-        if (((this.pilot.autoequip != null) || ((exportObj.ships[this.pilot.ship].autoequip != null) && !same_ship)) && !noautoequip) {
+        if (((this.pilot.autoequip != null) || ((exportObj.ships[this.pilot.ship].autoequip != null) && !same_ship)) && !noautoequip && (this.pilot.upgrades == null)) {
           autoequip = ((ref2 = this.pilot.autoequip) != null ? ref2 : []).concat((ref1 = exportObj.ships[this.pilot.ship].autoequip) != null ? ref1 : []);
           for (l = 0, len1 = autoequip.length; l < len1; l++) {
             upgrade_name = autoequip[l];
@@ -9692,7 +9706,7 @@ Ship = class Ship {
   }
 
   restriction_check(restrictions, upgrade_obj, points = 0, current_upgrade_points = 0, upgrade_data = void 0) {
-    var action, b, base, check, effective_stats, j, l, len, len1, len2, loadout, m, r, ref, ref1, ref2, w;
+    var action, b, base, check, cleanedlist, effective_stats, j, l, len, len1, len2, loadout, m, r, ref, ref1, ref2, ref3, w, word;
     effective_stats = this.effectiveStats();
     if (this.pilot.loadout != null) {
       loadout = effective_stats.loadout;
@@ -9706,6 +9720,26 @@ Ship = class Ship {
         switch (r[0]) {
           case "FactionOrUnique":
             if (this.pilot.faction !== r[2] && !this.checkListForUnique(r[1].toLowerCase().replace(/[^0-9a-z]/gi, '').replace(/\s+/g, '-'))) {
+              return false;
+            }
+            break;
+          case "IsPilot":
+            cleanedlist = (function() {
+              var l, len1, ref, results1;
+              ref = r[1];
+              results1 = [];
+              for (l = 0, len1 = ref.length; l < len1; l++) {
+                word = ref[l];
+                results1.push(word.toLowerCase().replace(/\s+/g, ''));
+              }
+              return results1;
+            })();
+            if (!(ref = this.pilot.canonical_name, indexOf.call(cleanedlist, ref) >= 0)) {
+              return false;
+            }
+            break;
+          case "FactionOrKeyword":
+            if (this.pilot.faction !== r[2] && !this.checkKeyword(r[1])) {
               return false;
             }
             break;
@@ -9756,9 +9790,9 @@ Ship = class Ship {
               }
             } else {
               check = false;
-              ref = effective_stats.actions;
-              for (m = 0, len2 = ref.length; m < len2; m++) {
-                action = ref[m];
+              ref1 = effective_stats.actions;
+              for (m = 0, len2 = ref1.length; m < len2; m++) {
+                action = ref1[m];
                 if (action.includes(r[1]) && !action.includes(">")) {
                   check = true;
                 }
@@ -9826,12 +9860,12 @@ Ship = class Ship {
           case "Format":
             switch (r[1]) {
               case "Epic":
-                if (!(ref1 = this.data.name, indexOf.call(exportObj.epicExclusionsList, ref1) >= 0)) {
+                if (!(ref2 = this.data.name, indexOf.call(exportObj.epicExclusionsList, ref2) >= 0)) {
                   return false;
                 }
                 break;
               case "Standard":
-                if (ref2 = this.data.name, indexOf.call(exportObj.epicExclusionsList, ref2) >= 0) {
+                if (ref3 = this.data.name, indexOf.call(exportObj.epicExclusionsList, ref3) >= 0) {
                   return false;
                 }
             }

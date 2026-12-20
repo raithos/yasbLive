@@ -422,8 +422,29 @@
   background-image: url("../images/clonez95headhunter.png");
   background-repeat: no-repeat;
   background-position: 0px -20px; }
-  
-  
+
+.ship-firstordertierbheavy {
+  background-image: url("../images/firstordertierbheavy.png");
+  background-repeat: no-repeat;
+  background-position: 0px -40px; }
+
+.ship-sheathipedeiclassshuttle {
+  background-image: url("../images/sheathipedeiclassshuttle.png");
+  background-repeat: no-repeat;
+  background-position: 0px -70px; }
+
+.ship-omicronclassattackshuttle {
+  background-image: url("../images/omicronclassattackshuttle.png");
+  background-repeat: no-repeat;
+  background-position: 0px -55px; }
+
+.ship-resistanceracer {
+  background-image: url("../images/resistanceracer.png");
+  background-repeat: no-repeat;
+  background-position: 0px -30px; }
+
+
+
 .ship-gr75mediumtransport {
   background-image: url("../images/gr75mediumtransport.png");
   background-repeat: no-repeat;
