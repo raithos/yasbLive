@@ -13803,7 +13803,7 @@ exportObj.basicCardData = function() {
       "Title"]
       },
       {
-        name: "General Grievous",
+        name: "General Grievous (Sheathipede)",
         id: 758,
         xwsaddon: "specialoperatives",
         unique: true,
@@ -17308,7 +17308,8 @@ exportObj.basicCardData = function() {
         name: "Maneuver-Assist MGK-300",
         id: 329,
         slot: "Configuration",
-        ship: "TIE/rb Heavy",
+        ship: ["TIE/rb Heavy",
+      "First Order TIE/rb Heavy"],
         points: 0,
         modifier_func: function(stats) {
           var j,
@@ -17590,7 +17591,8 @@ exportObj.basicCardData = function() {
         name: "Target-Assist MGK-300",
         id: 356,
         slot: "Configuration",
-        ship: "TIE/rb Heavy",
+        ship: ["TIE/rb Heavy",
+      "First Order TIE/rb Heavy"],
         points: 2,
         modifier_func: function(stats) {
           stats.actions.push('Calculate');
