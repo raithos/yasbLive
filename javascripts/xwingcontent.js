@@ -10963,8 +10963,7 @@ exportObj.basicCardData = function() {
       "Illicit",
       "Illicit",
       "Modification",
-      "Modification",
-      "Title"]
+      "Modification"]
       },
       {
         name: "Doctor Aphra",
@@ -11063,7 +11062,8 @@ exportObj.basicCardData = function() {
       "Illicit",
       "Illicit",
       "Modification",
-      "Modification"]
+      "Modification",
+      "Title"]
       },
       {
         name: "The Iron Assembler",
