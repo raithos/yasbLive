@@ -13726,7 +13726,7 @@ exportObj.basicCardData = function() {
       "Configuration"]
       },
       {
-        name: '"Tormentor" ',
+        name: '"Tormentor"',
         id: 754,
         xwsaddon: "specialoperatives",
         unique: true,
