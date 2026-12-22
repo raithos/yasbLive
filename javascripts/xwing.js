@@ -7454,7 +7454,7 @@ exportObj.SquadBuilder = (function() {
           switch (r[0]) {
             case "FactionOrUnique":
               othertext += comma + exportObj.translate('faction', `${r[2]}`);
-              uniquetext = exportObj.translate('restrictions', " or Squad Including") + ` ${r[1]}`;
+              uniquetext = exportObj.translate('restrictions', " or ") + exportObj.translate('restrictions', " Squad Including") + ` ${r[1]}`;
               break;
             case "IsPilot":
               text += comma + exportObj.translate('restrictions', "Pilot is");
@@ -7466,9 +7466,12 @@ exportObj.SquadBuilder = (function() {
                 commaTemp = exportObj.translate('restrictions', " or ");
               }
               break;
+            case "Keyword":
+              text = exportObj.translate('restrictions', " Squad Including") + ` ${r[1]}`;
+              break;
             case "FactionOrKeyword":
               othertext += comma + exportObj.translate('faction', `${r[2]}`);
-              uniquetext = exportObj.translate('restrictions', " or Squad Including") + ` ${r[1]}`;
+              uniquetext = exportObj.translate('restrictions', " or ") + exportObj.translate('restrictions', " Squad Including") + ` ${r[1]}`;
               break;
             case "Base":
               for (index = m = 0, len2 = r.length; m < len2; index = ++m) {
@@ -9735,6 +9738,11 @@ Ship = class Ship {
               return results1;
             })();
             if (!(ref = this.pilot.canonical_name, indexOf.call(cleanedlist, ref) >= 0)) {
+              return false;
+            }
+            break;
+          case "Keyword":
+            if (!this.checkListForKeyword(r[1])) {
               return false;
             }
             break;
