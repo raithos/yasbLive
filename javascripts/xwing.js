@@ -7466,7 +7466,7 @@ exportObj.SquadBuilder = (function() {
                 commaTemp = exportObj.translate('restrictions', " or ");
               }
               break;
-            case "Keyword":
+            case "SquadKeyword":
               text = exportObj.translate('restrictions', " Squad Including") + ` ${r[1]}`;
               break;
             case "FactionOrKeyword":
@@ -9741,7 +9741,7 @@ Ship = class Ship {
               return false;
             }
             break;
-          case "Keyword":
+          case "SquadKeyword":
             if (!this.checkListForKeyword(r[1])) {
               return false;
             }

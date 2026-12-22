@@ -20381,7 +20381,7 @@ exportObj.basicCardData = function() {
         points: 5,
         charge: 2,
         slot: "Crew",
-        restrictions: [["Keyword",
+        restrictions: [["SquadKeyword",
       "Bad Batch"]]
       },
       {
