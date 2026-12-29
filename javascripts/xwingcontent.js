@@ -6136,7 +6136,8 @@ exportObj.basicCardData = function() {
         points: 8,
         loadout: 12,
         keyword: ["Clone"],
-        slots: ["Missile",
+        slots: ["Talent",
+      "Missile",
       "Modification",
       "Modification"]
       },
@@ -8662,11 +8663,11 @@ exportObj.basicCardData = function() {
         skill: 3,
         points: 10,
         loadout: 22,
-        slots: ["Turret",
+        slots: ["Talent",
+      "Turret",
       "Torpedo",
       "Astromech",
       "Device",
-      "Illicit",
       "Modification"]
       },
       {
@@ -20359,7 +20360,7 @@ exportObj.basicCardData = function() {
         charge: 2,
         recurring: 1,
         slot: "Crew",
-        restrictions: [["Keyword",
+        restrictions: [["SquadKeyword",
       "Bad Batch"]]
       },
       {
