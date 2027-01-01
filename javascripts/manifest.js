@@ -12657,6 +12657,21 @@ exportObj.manifestByExpansion = {
       name: "Wat Tambor",
       type: 'upgrade',
       count: 1
+    },
+    {
+      name: "Resistance Racer",
+      type: 'ship',
+      count: 5
+    },
+    {
+      name: "First Order TIE/rb Heavy",
+      type: 'ship',
+      count: 5
+    },
+    {
+      name: "Sheathipede I-class Shuttle",
+      type: 'ship',
+      count: 5
     }
   ]
 };
